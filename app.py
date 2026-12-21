@@ -24,13 +24,14 @@ with st.sidebar:
     )
 
     presets = {
-        "OpenAI (Official)" : ("https://openai.com", "gpt-4o-mini"),
+        "OpenAI (Official)": ("https://openai.com", "gpt-4o-mini"),
         "OpenRouter": ("https://openrouter.ai", "openai/gpt-4o-mini"),
         "Custom / Proxy": (
             os.getenv("OPENAI_BASE_URL", "https://openai.com"),
             os.getenv("MODEL_NAME", "gpt-4o-mini"),
         ),
     }
+
     default_url, default_model = presets[provider]
 
     user_api_key = st.text_input(

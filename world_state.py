@@ -37,7 +37,7 @@ def load_world(path: str | Path) -> dict:
         "characters": characters,
         "items": copy.deepcopy(raw["items"]),
         "relations": {
-            tuple(sorted(entry["pair"])): entry["status"]
+            ":".join(sorted(entry["pair"])): entry["status"]
             for entry in raw.get("relations", [])
         },
         "history": copy.deepcopy(raw.get("history", [])),
@@ -131,8 +131,14 @@ def apply_event(state: dict, event: dict) -> None:
         if actor["location"] != target["location"]:
             raise CanonError("Characters are in different locations")
         target["status"] = "dead"
-        pair = tuple(sorted([actor_id, target_id]))
-        state["relations"][pair] = "hostile"
+        pair = ":".join(sorted([actor_id, target_id]))
+        state.setdefault("relations", {})[pair] = "hostile"
+
+        for item in state["items"].values():
+            if item.get("owner") == target_id:
+                item["owner"] = None
+                item["location"] = target["location"]
+
  
     else:
         raise CanonError(f"Unsupported event type: {kind}")
