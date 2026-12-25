@@ -27,45 +27,43 @@ Instead of relying purely on LLM context windows, the system pairs a structured 
 * When an LLM generates an event that breaks world rules (e.g., transferring an item across different locations or leaking an unknown secret), `CanonError` intercepts the output, feeds the exact logical violation back to the model, and forces a canon-compliant rewrite.
 ---
 
- Engineering Deep Dives & External Citations
+## Engineering Deep Dives & External Citations
 
-• Architecture Overview: How I Stopped LLM Narrative Hallucinations in Games Using a Neuro-Symbolic State Engine — Deep dive into transactional scene validation (world_state.py) and automated self-correction loops.
-• Memory Compression & Local Slicing: Why Rolling Summaries Kill AI Stories — And How a Deterministic Canon Graph Fixes Memory Compression — Analysis of directional inversion in rolling summaries and lossless local subgraph slicing.
-• Independent Synthesis & Citation: Cited as Instance Three in @inkandchoice's You can only measure what the system cannot get for free on boundary pinning and neuro-symbolic evaluation laws.
+- **Architecture Overview:** [How I Stopped LLM Narrative Hallucinations in Games Using a Neuro-Symbolic State Engine](https://dev.to) — Deep dive into transactional scene validation (`world_state.py`) and automated self-correction loops.
+- **Memory Compression & Local Slicing:** [Why Rolling Summaries Kill AI Stories — And How a Deterministic Canon Graph Fixes Memory Compression](https://dev.to) — Analysis of *directional inversion* in rolling summaries and lossless local subgraph slicing.
+- **Independent Synthesis & Citation:** Cited as **Instance Three** in `@inkandchoice`'s [You can only measure what the system cannot get for free](https://dev.to) on boundary pinning and neuro-symbolic evaluation laws.
 
-Quick Start
+---
 
+## Quick Start
 
-1. Clone & Install
-
-
-git clone https://github.com/timahpolov/mythos-canon-engine.git
+### 1. Clone & Install
+```bash
+git clone https://github.com
 cd mythos-canon-engine
 pip install -r requirements.txt
+```
 
-
-2. Configure Environment
-
-Set your API key as an environment variable or in .env (supports OpenAI, OpenRouter, or any OpenAI-compatible endpoint):
-
+### 2. Configure Environment
+Set your API key as an environment variable or in `.env` (supports OpenAI, OpenRouter, or any OpenAI-compatible endpoint):
+```bash
 export OPENAI_API_KEY="your-api-key-here"
+```
 
-
-3. Run the Interactive Studio
-
-
+### 3. Run the Interactive Studio
+```bash
 streamlit run app.py
+```
 
-
-4. Run the FastAPI REST Service
-
+### 4. Run the FastAPI REST Service
 Start the API server:
-
+```bash
 uvicorn api:app --host 0.0.0.0 --port 8000
+```
 
 Validate state transitions via HTTP:
-
-curl -X POST "http://127.0.0.1:8000/validate" \
+```bash
+curl -X POST "http://127.0.0" \
   -H "Content-Type: application/json" \
   -d '{
     "state": {
@@ -77,41 +75,40 @@ curl -X POST "http://127.0.0.1:8000/validate" \
       { "type": "pick_up_item", "actor": "aldric", "item": "royal_seal" }
     ]
   }'
+```
 
+---
 
-Testing & Evaluation Benchmark
+## Testing & Evaluation Benchmark
 
-Run the deterministic unit test suite (test_world_state.py & test_api.py):
-
+Run the deterministic unit test suite (`test_world_state.py` & `test_api.py`):
+```bash
 python -m unittest discover -v
+```
 
-Run the LLM hallucination & self-correction benchmark (run_eval.py):
-
+Run the LLM hallucination & self-correction benchmark (`run_eval.py`):
+```bash
 python run_eval.py
+```
 
+| Metric | Description | Result (`gpt-4o-mini`) |
+| :--- | :--- | :---: |
+| **Total Scenes** | Adversarial narrative prompts testing spatial & causal traps | **8** |
+| **First Pass** | Valid scenes generated without canon violations (`62.5%`) | **5** |
+| **Fixed on Retry** | Hallucinations caught by Canon Guard and auto-corrected (`37.5%`) | **3** |
+| **Failed** | Unrecoverable logic violations safely blocked (`0%`) | **0** |
+| **Final Canon Consistency** | Overall narrative consistency achieved with Canon Guard | **100% (8/8)** |
 
-Metric	Description	Result (gpt-4o-mini)
-Total Scenes
-	Adversarial narrative prompts testing spatial & causal traps	8
-First Pass
-	Valid scenes generated without canon violations (62.5%)	5
-Fixed on Retry
-	Hallucinations caught by Canon Guard and auto-corrected (37.5%)	3
-Failed
-	Unrecoverable logic violations safely blocked (0%)	0
-Final Canon Consistency
-	Overall narrative consistency achieved with Canon Guard	100% (8/8)
+---
 
-Testing & Evaluation BenchmarkЭкспортировать в Таблицы
+## Roadmap
 
-Roadmap
-
-• [x] Deterministic spatial, epistemic & custody state machine (world_state.py)
-• [x] FastAPI REST service wrapper for Unity / Unreal Engine integration (api.py)
-• [ ] Closed-Loop Post-Prose Verifier (v2.1): State-First mutation proposal paired with context-isolated backward verification (ledger diff + binary REJECT) to prevent ledger-to-prose drift
-• [ ] Self-Pinning Eval Harness: Hash-pinned benchmark records and adversarial dilemma-engagement probes in run_eval.py
-• [ ] Vector-based semantic search (RAG) over knowledge_base.json
-
+- [x] Deterministic spatial, epistemic & custody state machine (`world_state.py`)
+- [x] FastAPI REST service wrapper for Unity / Unreal Engine integration (`api.py`)
+- [ ] **Closed-Loop Post-Prose Verifier (v2.1):** State-First mutation proposal paired with context-isolated backward verification (`ledger diff + binary REJECT`) to prevent ledger-to-prose drift
+- [ ] **Self-Pinning Eval Harness:** Hash-pinned benchmark records and adversarial dilemma-engagement probes in `run_eval.py`
 - [ ] Vector-based semantic search (RAG) over `knowledge_base.json`
-- [x] REST API wrapper ('FastAPI') for Unity / Unreal Engine integration('api.py')
-- [ ] Dynamic faction reputation & world-rule modifiers
+
+ Engineering Deep Dives & External Citations
+
+ 
