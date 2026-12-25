@@ -109,6 +109,6 @@ python run_eval.py
 - [ ] **Self-Pinning Eval Harness:** Hash-pinned benchmark records and adversarial dilemma-engagement probes in `run_eval.py`
 - [ ] Vector-based semantic search (RAG) over `knowledge_base.json`
 
- Engineering Deep Dives & External Citations
+ 
 
  
